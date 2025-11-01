@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Bank</title>
+</head>
+<body>
+    <h2>Simple bank application</h2>
+    <input type="text" id="nameinput" placeholder="enter your name">
+    <button onclick="createaccount()">Create acccount</button>
+    <p id="welcome"></p>
+
+    <input type="text" id="amountinput" placeholder="enter your amount">
+    <button onclick="deposit()">Deposit</button>
+    <button onclick="withdraw()">Withdraw</button>
+    <button onclick="checkbalance()">Checkbalance</button>
+    <p id="message"></p>
+    
+    <script>
+       let account = null;
+
+       function createaccount()
+       {
+        let name = document.getElementById("nameinput").value;
+
+        if(name === ""){
+            document.getElementById("message").innerText = "please enter your name";
+            return;
+        }
+        account = {
+            owner : name,
+            balance : 0.
+        }
+        
+            document.getElementById("welcome").innerText = "welcome"+ " "+ name;
+            document.getElementById("message").innerText = "Account created successfully";
+        
+       }
+
+       function deposit()
+       {
+        if(!account)
+            document.getElementById("message").innerText = "create an account first";
+            return;
+
+        let amount = parseFloat(document.getElementById("amount input")).value;
+        if(amount > 0);
+            accountbalance += amount
+            document.getElementById("message").innerText = "enter the valid amount";
+       
+       }
+    </script>
+</body>
+</html>

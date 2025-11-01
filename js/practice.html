@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Document</title>
+</head>
+<body>
+    <button id="sj">1</button> 
+    
+</body>
+    <script>
+        let btn = document.getElementById('sj');
+        btn.addEventListener('click',(event)=>{
+            btn.textContent = 'ana illa'
+            console.log('clicked')
+        })
+
+        
+        btn.addEventListener('mouseover',(event)=>{
+            btn.textContent = 'overvella irrukumo'
+            console.log('hover')
+        })
+
+        btn.addEventListener('mouseout',(event)=>{
+            btn.textContent = 'irruku'
+            console.log('mouseout')
+        })
+
+        // let btn = document.getElementById('sj')
+        // document.addEventListener('keydown',(event)=>{
+            
+        //     console.log(event.key);
+        //     switch (event.key){
+        //         case 'ArrowUp':{
+        //             btn.textContent =  Number(btn.textContent)+1;
+        //         }
+        //         case 'ArrowDown':{
+        //             btn.textContent =  Number(btn.textContent)-1;
+        //             break;
+        //         }
+        //     }
+        // });
+
+        // let btn = document.getElementById('sj');
+        // document.addEventListener('keydown',(event)=>{
+        //     console.log(event.key);
+        //     switch(event.key){
+        //         case 'ArrowUp':{
+        //             btn.textContent = Number(btn.textContent)+1;
+                    
+        //         }
+        //         case 'ArrowDown':{
+        //             btn.textContent = Number(btn.textContent)-1;
+        //             break;
+        //         }
+        //     }
+        // })
+
+        
+    </script>
+</html>

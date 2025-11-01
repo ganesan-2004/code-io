@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-do list</title>
+</head>
+<body>
+    <input type="text" id="taskInput" placeholder="enter some task">
+    <button id="taskBtn">Addtask</button>
+    <ul id="taskList">
+        <!-- <li>
+
+        </li> -->
+    </ul>
+    
+    
+</body>
+    <script>
+        const taskInput = document.getElementById("taskInput");
+        const taskBtn = document.getElementById("taskBtn");
+        const taskList = document.getElementById("taskList");
+
+        taskBtn.addEventListener("click",addTask);
+
+        function addTask(){
+            if(taskInput.value === ""){
+                alert("you must enter some task");
+            }
+            else{
+                let li = document.createElement("li");
+                li.innerHTML = taskInput.value;
+                taskList.append(li);
+                saveData();
+
+                li.addEventListener("click", function () {
+                li.remove();
+                saveData();
+                });
+
+                taskInput.value = "";    
+            }
+           
+        }
+        
+        function saveData(){
+            localStorage.setItem("tasks",taskList.innerHTML)
+        }
+
+        function showtask(){
+            taskList.innerHTML = localStorage.getItem("tasks")
+        }
+        showtask();
+
+
+
+    </script>
+</html>

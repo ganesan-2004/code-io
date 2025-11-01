@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>application</title>
+</head>
+<body>
+    <h2>Simple bank application</h2>
+    <input id="nameinput" placeholder="Enter your name">
+    <button onclick="createaccount()">Create Account</button>
+    <p id="welcome"></p>
+
+    <input id="amountinput" placeholder="Enter your amount">
+    <button onclick="deposit()">Deposit</button>
+    <button onclick="withdraw()">Withdraw</button>
+    <button onclick="checkbalance()">Check Balance</button>
+    <p id="message"></p>
+
+    <script>
+        let account = null;
+
+        // Account creation
+        function createaccount() {
+            let name = document.getElementById("nameinput").value;
+            if (name === "") {
+                document.getElementById("message").innerText = "Please enter your name";
+                return;
+            }
+            account = {
+                owner: name,
+                balance: 0,
+            };
+            document.getElementById("welcome").innerText = "Welcome, " + name;
+            document.getElementById("message").innerText = "Account created successfully!";
+        }
+
+        // Deposit
+        function deposit() {
+            if (!account) {
+                document.getElementById("message").innerText = "Create an account first";
+                return;
+            }
+            let amount = parseFloat(document.getElementById("amountinput").value);
+            if (amount > 0) {
+                account.balance += amount;
+                document.getElementById("message").innerText = "Deposited ₹" + amount;
+            } else {
+                document.getElementById("message").innerText = "Enter a valid amount.";
+            }
+        }
+
+        // Withdraw
+        function withdraw() {
+            if (!account) {
+                document.getElementById("message").innerText = "Create an account first";
+                return;
+            }
+            let amount = parseFloat(document.getElementById("amountinput").value);
+            if (amount > 0 && account.balance >= amount) {
+                account.balance -= amount;
+                document.getElementById("message").innerText = "Withdrawn ₹" + amount;
+            } else {
+                document.getElementById("message").innerText = "Insufficient balance";
+            }
+        }
+
+        // Check balance
+        function checkbalance() {
+            if (!account) {
+                document.getElementById("message").innerText = "Create an account first";
+                return;
+            }
+            document.getElementById("message").innerText = "Current Balance: ₹" + account.balance;
+        }
+    </script>
+</body>
+</html>
